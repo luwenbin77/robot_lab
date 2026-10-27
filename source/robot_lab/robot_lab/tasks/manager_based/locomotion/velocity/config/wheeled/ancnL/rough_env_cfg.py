@@ -215,11 +215,11 @@ class AncnLRoughEnvCfg(LocomotionVelocityRoughEnvCfg):
         self.rewards.joint_power.weight = -2e-5
         self.rewards.joint_power.params["asset_cfg"].joint_names = self.leg_joint_names
         # 无命令时腿必须保持默认姿态（防原地乱动）
-        self.rewards.stand_still.weight = -2.0
+        self.rewards.stand_still.weight = -1.5
         self.rewards.stand_still.params["asset_cfg"].joint_names = self.leg_joint_names
         # 腿偏离默认关节角的惩罚：轮腿机器人靠轮子滚动移动，腿应保持站姿
         # （无命令时该项内部再乘 stand_still_scale=5 加倍抑制）
-        self.rewards.joint_pos_penalty.weight = -1.0
+        self.rewards.joint_pos_penalty.weight = -0.3
         self.rewards.joint_pos_penalty.params["asset_cfg"].joint_names = self.leg_joint_names
         self.rewards.wheel_vel_penalty.weight = 0
         self.rewards.wheel_vel_penalty.params["sensor_cfg"].body_names = self.foot_link_name
